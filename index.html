@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceCraft — Professional Invoice Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- History Drawer -->
+  <div class="history-overlay" id="historyOverlay"></div>
+  <aside class="history-drawer" id="historyDrawer">
+    <div class="drawer-header">
+      <h2>Invoice History</h2>
+      <button class="drawer-close" id="drawerClose" aria-label="Close drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="historyList">
+      <div class="empty-history">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+        <p>No saved invoices yet</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6c63ff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+        <span>InvoiceCraft</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="btnHistory">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        History
+      </button>
+      <button class="btn btn-ghost" id="btnLoadDraft">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Load Draft
+      </button>
+      <button class="btn btn-secondary" id="btnSaveDraft">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1-2 2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+        Save Draft
+      </button>
+      <button class="btn btn-primary" id="btnDownload">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/><path d="M12 3v12"/><path d="M5 21h14"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="app-layout">
+    <!-- Form Panel -->
+    <section class="form-panel">
+      <div class="form-scroll">
+        <!-- Status -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>Invoice Status</h3>
+          </div>
+          <div class="status-group">
+            <button class="status-badge active" data-status="draft">Draft</button>
+            <button class="status-badge" data-status="sent">Sent</button>
+            <button class="status-badge" data-status="paid">Paid</button>
+          </div>
+        </div>
+
+        <!-- Your Details -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>Your Details</h3>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="companyName">Company Name</label>
+              <input type="text" id="companyName" placeholder="Your Company Name">
+            </div>
+            <div class="form-group">
+              <label for="companyEmail">Email Address</label>
+              <input type="email" id="companyEmail" placeholder="you@company.com">
+            </div>
+            <div class="form-group full-width">
+              <label for="companyAddress">Address <span class="optional">(optional)</span></label>
+              <input type="text" id="companyAddress" placeholder="123 Business St, City, Country">
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Details -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>Bill To</h3>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="clientName">Client Name</label>
+              <input type="text" id="clientName" placeholder="Client or Company">
+            </div>
+            <div class="form-group">
+              <label for="clientEmail">Client Email</label>
+              <input type="email" id="clientEmail" placeholder="client@example.com">
+            </div>
+            <div class="form-group full-width">
+              <label for="clientAddress">Client Address <span class="optional">(optional)</span></label>
+              <input type="text" id="clientAddress" placeholder="456 Client Ave, City, Country">
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoice Meta -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>Invoice Details</h3>
+          </div>
+          <div class="form-grid cols-4">
+            <div class="form-group">
+              <label for="invoiceNumber">Invoice #</label>
+              <input type="text" id="invoiceNumber" placeholder="INV-0001">
+            </div>
+            <div class="form-group">
+              <label for="issueDate">Issue Date</label>
+              <input type="date" id="issueDate">
+            </div>
+            <div class="form-group">
+              <label for="dueDate">Due Date</label>
+              <input type="date" id="dueDate">
+            </div>
+            <div class="form-group">
+              <label for="currency">Currency</label>
+              <select id="currency">
+                <option value="ZAR">ZAR (R)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (&euro;)</option>
+                <option value="GBP">GBP (&pound;)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>Line Items</h3>
+            <button class="btn btn-sm btn-accent" id="btnAddItem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Item
+            </button>
+          </div>
+          <div class="items-table-wrap">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th class="col-desc">Description</th>
+                  <th class="col-qty">Qty</th>
+                  <th class="col-price">Unit Price</th>
+                  <th class="col-total">Total</th>
+                  <th class="col-action"></th>
+                </tr>
+              </thead>
+              <tbody id="lineItems">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tax / Discount / Totals -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>Summary</h3>
+          </div>
+          <div class="summary-inputs">
+            <div class="summary-row">
+              <label>Subtotal</label>
+              <span class="summary-value" id="subtotalDisplay">R 0.00</span>
+            </div>
+            <div class="summary-row editable">
+              <label for="taxRate">Tax (VAT %)</label>
+              <div class="inline-input">
+                <input type="number" id="taxRate" value="15" min="0" max="100" step="0.5">
+                <span>%</span>
+              </div>
+            </div>
+            <div class="summary-row">
+              <label>Tax Amount</label>
+              <span class="summary-value" id="taxDisplay">R 0.00</span>
+            </div>
+            <div class="summary-row editable">
+              <label for="discountRate">Discount %</label>
+              <div class="inline-input">
+                <input type="number" id="discountRate" value="0" min="0" max="100" step="0.5">
+                <span>%</span>
+              </div>
+            </div>
+            <div class="summary-row">
+              <label>Discount Amount</label>
+              <span class="summary-value" id="discountDisplay">- R 0.00</span>
+            </div>
+            <div class="summary-row total">
+              <label>Total Due</label>
+              <span class="summary-value" id="totalDisplay">R 0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3>Notes &amp; Terms</h3>
+          </div>
+          <textarea id="notes" rows="4" placeholder="Payment terms, bank details, thank you note..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview Panel -->
+    <section class="preview-panel">
+      <div class="preview-container" id="invoicePreview">
+        <div class="invoice-page">
+          <!-- Accent bar -->
+          <div class="inv-accent-bar"></div>
+
+          <!-- Header -->
+          <div class="inv-header">
+            <div class="inv-company">
+              <h1 id="prevCompanyName">Your Company</h1>
+              <p id="prevCompanyEmail"></p>
+              <p id="prevCompanyAddress"></p>
+            </div>
+            <div class="inv-title-block">
+              <h2 class="inv-title">INVOICE</h2>
+              <div class="inv-meta">
+                <div class="inv-meta-row">
+                  <span>Invoice #</span>
+                  <strong id="prevInvoiceNum">INV-0001</strong>
+                </div>
+                <div class="inv-meta-row">
+                  <span>Issue Date</span>
+                  <strong id="prevIssueDate">--</strong>
+                </div>
+                <div class="inv-meta-row">
+                  <span>Due Date</span>
+                  <strong id="prevDueDate">--</strong>
+                </div>
+                <div class="inv-meta-row">
+                  <span>Status</span>
+                  <span class="inv-status-badge" id="prevStatus">Draft</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bill To -->
+          <div class="inv-bill-to">
+            <div class="inv-bill-section">
+              <h4>Bill To</h4>
+              <p class="inv-client-name" id="prevClientName">Client Name</p>
+              <p id="prevClientEmail"></p>
+              <p id="prevClientAddress"></p>
+            </div>
+          </div>
+
+          <!-- Items Table -->
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th class="inv-col-desc">Description</th>
+                <th class="inv-col-qty">Qty</th>
+                <th class="inv-col-price">Unit Price</th>
+                <th class="inv-col-total">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="prevItems">
+              <tr class="inv-empty-row">
+                <td colspan="4">Add line items to see them here</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Totals -->
+          <div class="inv-totals">
+            <div class="inv-totals-table">
+              <div class="inv-total-row">
+                <span>Subtotal</span>
+                <span id="prevSubtotal">R 0.00</span>
+              </div>
+              <div class="inv-total-row">
+                <span>VAT (<span id="prevTaxPct">15</span>%)</span>
+                <span id="prevTax">R 0.00</span>
+              </div>
+              <div class="inv-total-row" id="prevDiscountRow" style="display:none;">
+                <span>Discount (<span id="prevDiscPct">0</span>%)</span>
+                <span id="prevDiscount">- R 0.00</span>
+              </div>
+              <div class="inv-total-row grand">
+                <span>Total Due</span>
+                <span id="prevTotal">R 0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="inv-notes" id="prevNotesSection" style="display:none;">
+            <h4>Notes &amp; Terms</h4>
+            <p id="prevNotes"></p>
+          </div>
+
+          <!-- Footer -->
+          <div class="inv-footer">
+            <p>Thank you for your business</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
